@@ -1,0 +1,343 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Get started — Tyre Digital"
+  description="Tell us about your tyre business and we'll build a first draft of your free website."
+>
+  <section class="page-head">
+    <div class="container">
+      <span class="eyebrow">Get started</span>
+      <h1>Tell us about<br />your business.</h1>
+      <p class="lead">
+        More detail = better first draft. Most of this is optional though — send what you've got,
+        we'll chase you for the rest.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container form-wrap">
+      <form
+        name="intake"
+        method="POST"
+        data-netlify="true"
+        data-netlify-honeypot="bot-field"
+        action="/thanks/"
+        enctype="multipart/form-data"
+      >
+        <input type="hidden" name="form-name" value="intake" />
+        <p class="hidden-field">
+          <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+        </p>
+
+        <fieldset>
+          <legend><span class="leg-num">01</span> You</legend>
+          <div class="grid grid-2">
+            <label class="field">
+              <span>Your name <em>*</em></span>
+              <input type="text" name="contact_name" required autocomplete="name" />
+            </label>
+            <label class="field">
+              <span>Role <span class="hint">(owner, manager…)</span></span>
+              <input type="text" name="contact_role" autocomplete="organization-title" />
+            </label>
+            <label class="field">
+              <span>Email <em>*</em></span>
+              <input type="email" name="email" required autocomplete="email" />
+            </label>
+            <label class="field">
+              <span>Phone <em>*</em></span>
+              <input type="tel" name="phone" required autocomplete="tel" />
+            </label>
+            <label class="field">
+              <span>Best way to reach you</span>
+              <select name="contact_preference">
+                <option>Email</option>
+                <option>Phone</option>
+                <option>WhatsApp</option>
+                <option>Text</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Best time to call</span>
+              <input type="text" name="contact_time" placeholder="e.g. weekdays after 5pm" />
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="leg-num">02</span> The business</legend>
+          <div class="grid grid-2">
+            <label class="field">
+              <span>Business name <em>*</em></span>
+              <input type="text" name="business_name" required autocomplete="organization" />
+            </label>
+            <label class="field">
+              <span>Year established</span>
+              <input type="text" name="business_year" placeholder="e.g. 2019" />
+            </label>
+            <label class="field full">
+              <span>Business address</span>
+              <input type="text" name="business_address" autocomplete="street-address" placeholder="Street, town, postcode" />
+            </label>
+            <label class="field full">
+              <span>One-line pitch</span>
+              <input type="text" name="tagline" placeholder="e.g. 24/7 mobile tyre fitting across Hertfordshire" />
+            </label>
+            <label class="field full">
+              <span>What do you do? <em>*</em></span>
+              <textarea name="business_description" rows="4" required placeholder="A short paragraph. Services, your story, what makes you different."></textarea>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="leg-num">03</span> Services</legend>
+          <p class="muted small">Tick everything you do. We'll build a section for each.</p>
+          <div class="checkbox-grid">
+            <label><input type="checkbox" name="services[]" value="Mobile tyre fitting" /> Mobile tyre fitting</label>
+            <label><input type="checkbox" name="services[]" value="In-garage fitting" /> In-garage fitting</label>
+            <label><input type="checkbox" name="services[]" value="Puncture repair" /> Puncture repair</label>
+            <label><input type="checkbox" name="services[]" value="Wheel alignment" /> Wheel alignment</label>
+            <label><input type="checkbox" name="services[]" value="Wheel balancing" /> Wheel balancing</label>
+            <label><input type="checkbox" name="services[]" value="TPMS Sensors" /> TPMS Sensors</label>
+            <label><input type="checkbox" name="services[]" value="Part-worn tyres" /> Part-worn tyres</label>
+            <label><input type="checkbox" name="services[]" value="Fleet" /> Fleet</label>
+            <label><input type="checkbox" name="services[]" value="HGV / Commercial" /> HGV / Commercial</label>
+            <label><input type="checkbox" name="services[]" value="Motorcycle tyres" /> Motorcycle tyres</label>
+            <label><input type="checkbox" name="services[]" value="Agricultural" /> Agricultural</label>
+          </div>
+          <label class="field" style="margin-top: 18px;">
+            <span>Anything else? <span class="hint">(comma separated)</span></span>
+            <input type="text" name="services_other" />
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="leg-num">04</span> Coverage & hours</legend>
+          <div class="grid grid-2">
+            <label class="field full">
+              <span>Where do you cover? <em>*</em></span>
+              <textarea name="coverage" rows="2" required placeholder="e.g. Watford, St Albans, Hemel Hempstead and surrounding M25 area"></textarea>
+            </label>
+            <label class="field full">
+              <span>Opening hours</span>
+              <textarea name="hours" rows="3" placeholder="Mon–Fri 8am–6pm, Sat 9am–4pm, Sun closed. Or 24/7 if you do emergency callouts."></textarea>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="leg-num">05</span> Brand & assets</legend>
+          <div class="grid grid-2">
+            <label class="field">
+              <span>Brand colours</span>
+              <input type="text" name="brand_colours" placeholder="e.g. orange and black, or hex codes" />
+            </label>
+            <label class="field">
+              <span>Existing website</span>
+              <input type="url" name="existing_website" placeholder="https://" />
+            </label>
+            <label class="field">
+              <span>Facebook</span>
+              <input type="url" name="social_facebook" placeholder="https://facebook.com/…" />
+            </label>
+            <label class="field">
+              <span>Instagram</span>
+              <input type="url" name="social_instagram" placeholder="https://instagram.com/…" />
+            </label>
+            <label class="field">
+              <span>Google Business Profile</span>
+              <input type="url" name="google_business" placeholder="Link to your Google listing" />
+            </label>
+            <label class="field">
+              <span>Reviews / testimonials</span>
+              <input type="text" name="reviews_link" placeholder="Link to Trustpilot, Google reviews, etc." />
+            </label>
+            <label class="field full">
+              <span>Upload your logo <span class="hint">(PNG, SVG or JPG)</span></span>
+              <input type="file" name="logo" accept="image/*" />
+            </label>
+            <label class="field full">
+              <span>Upload photos <span class="hint">(van, garage, team — up to 5)</span></span>
+              <input type="file" name="photos" accept="image/*" multiple />
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="leg-num">06</span> Anything else?</legend>
+          <label class="field full">
+            <span>Sites you like the look of</span>
+            <textarea name="inspiration" rows="2" placeholder="Paste 1–3 links to sites whose style you like."></textarea>
+          </label>
+          <label class="field full">
+            <span>Anything we should know</span>
+            <textarea name="notes" rows="4" placeholder="Deadlines, must-haves, things to avoid, awards, accreditations (MOT, IMI), payment methods…"></textarea>
+          </label>
+          <label class="field full">
+            <span>Domain</span>
+            <input type="text" name="domain" placeholder="The domain you'd like to use, or 'I need one'" />
+          </label>
+        </fieldset>
+
+        <label class="consent">
+          <input type="checkbox" name="consent" value="yes" required />
+          <span>I'm happy for Tyre Digital to contact me about this submission. <em>*</em></span>
+        </label>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Send it &rarr;</button>
+          <p class="muted small">Required fields are marked <em>*</em>. We'll reply within one working day.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-head {
+    padding: 72px 0 24px;
+    background: var(--paper);
+  }
+  .form-wrap { max-width: 880px; }
+
+  form {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    box-shadow: var(--shadow-hard);
+  }
+
+  fieldset {
+    border: none;
+    padding: 0;
+    margin: 0 0 36px;
+  }
+  legend {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    margin-bottom: 18px;
+    padding: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .leg-num {
+    font-family: var(--font-display);
+    background: var(--accent);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    padding: 2px 10px;
+    font-size: 0.95rem;
+    border-radius: 3px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.95rem;
+  }
+  .field.full { grid-column: 1 / -1; }
+  .field > span { font-weight: 600; }
+  .field span em {
+    color: var(--accent-red);
+    font-style: normal;
+    margin-left: 2px;
+  }
+  .hint {
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="url"],
+  select,
+  textarea {
+    width: 100%;
+    background: var(--paper-soft);
+    border: 2px solid var(--ink);
+    color: var(--ink);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    font: inherit;
+    transition: box-shadow 0.1s ease, background 0.1s ease;
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    background: var(--paper);
+    box-shadow: var(--shadow-hard-sm);
+  }
+  input[type="file"] {
+    width: 100%;
+    color: var(--ink-soft);
+    background: var(--paper-soft);
+    border: 2px dashed var(--ink);
+    border-radius: var(--radius);
+    padding: 14px;
+    font: inherit;
+  }
+  textarea { resize: vertical; }
+
+  .checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px 20px;
+    margin-top: 4px;
+  }
+  .checkbox-grid label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.98rem;
+    cursor: pointer;
+    padding: 8px 10px;
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+  }
+  .checkbox-grid label:hover {
+    border-color: var(--ink);
+    background: var(--paper-soft);
+  }
+  input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--ink);
+  }
+  @media (max-width: 700px) {
+    .checkbox-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 8px 0 24px;
+    font-size: 0.98rem;
+  }
+  .consent em { color: var(--accent-red); font-style: normal; }
+  .consent input { margin-top: 4px; }
+
+  .actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .actions .small em { color: var(--accent-red); font-style: normal; }
+
+  .hidden-field {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+  }
+  .small { font-size: 0.88rem; }
+</style>

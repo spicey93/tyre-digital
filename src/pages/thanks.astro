@@ -1,0 +1,37 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Thanks — Tyre Digital"
+  description="Your submission was received. We'll be in touch within one working day."
+>
+  <section class="section">
+    <div class="container thanks-wrap">
+      <span class="stamp">Received</span>
+      <h1>Got it. Cheers.</h1>
+      <p class="lead">
+        Your submission's in. We'll read it properly and come back within one working day with any
+        questions and a timeline for your first draft.
+      </p>
+      <p class="muted">
+        Got logos, photos or copy you didn't send? Just reply to our confirmation email and fire
+        them over.
+      </p>
+      <div class="actions">
+        <a class="btn btn-ghost" href="/">&larr; Back to home</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .thanks-wrap {
+    max-width: 680px;
+    text-align: center;
+    padding: 32px 0;
+  }
+  .thanks-wrap .stamp { margin-bottom: 24px; }
+  .thanks-wrap .lead { margin: 0 auto 16px; }
+  .actions { margin-top: 28px; }
+</style>

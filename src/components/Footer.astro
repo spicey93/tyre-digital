@@ -1,0 +1,88 @@
+---
+const year = new Date().getFullYear();
+---
+
+<div class="hazard" aria-hidden="true"></div>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="brand-col">
+      <div class="brand">
+        <svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true">
+          <rect width="40" height="40" rx="4" fill="#ffd400" />
+          <circle cx="20" cy="20" r="11" fill="none" stroke="#0a0a0a" stroke-width="3.5" />
+          <circle cx="20" cy="20" r="3" fill="#0a0a0a" />
+        </svg>
+        <span class="brand-name">Tyre Digital</span>
+      </div>
+      <p class="tag">We build the website. You fit the tyres.</p>
+    </div>
+
+    <div class="links">
+      <a href="/#how">How it works</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#work">Work</a>
+      <a href="/get-started/">Get started</a>
+    </div>
+
+    <div class="copy">
+      <span>© {year} Tyre Digital.</span><br />
+      <span class="small muted">Built fast. Hosted on Netlify.</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 56px 0;
+  }
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--paper);
+  }
+  .tag {
+    margin: 14px 0 0;
+    color: var(--paper-deep);
+    font-size: 0.98rem;
+  }
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .links a {
+    color: var(--paper);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    padding-bottom: 2px;
+    width: fit-content;
+  }
+  .links a:hover {
+    border-bottom-color: var(--accent);
+  }
+  .copy {
+    text-align: right;
+    color: var(--paper-deep);
+    font-size: 0.95rem;
+  }
+  .copy .muted { color: var(--paper-deep); opacity: 0.75; }
+  .small { font-size: 0.85rem; }
+  @media (max-width: 720px) {
+    .footer-inner { grid-template-columns: 1fr; }
+    .copy { text-align: left; }
+  }
+</style>
