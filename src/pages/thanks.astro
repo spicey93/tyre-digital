@@ -11,13 +11,37 @@ import Layout from '../layouts/Layout.astro';
       <span class="stamp">Received</span>
       <h1>Got it. Cheers.</h1>
       <p class="lead">
-        Your submission's in. We'll read it properly and come back within one working day with any
-        questions and a timeline for your first draft.
+        Your submission's in. We'll read it properly and come back within one working day.
       </p>
-      <p class="muted">
-        Got logos, photos or copy you didn't send? Just reply to our confirmation email and fire
-        them over.
+
+      <ol class="next-list">
+        <li>
+          <span class="next-num">01</span>
+          <div>
+            <strong>We read your form.</strong>
+            <p>Then we come back with any questions and a timeline.</p>
+          </div>
+        </li>
+        <li>
+          <span class="next-num">02</span>
+          <div>
+            <strong>We build your first draft.</strong>
+            <p>Usually inside a week from when we've got everything we need.</p>
+          </div>
+        </li>
+        <li>
+          <span class="next-num">03</span>
+          <div>
+            <strong>You review, we go live.</strong>
+            <p>Tweak whatever, then it's £25/month and you're up.</p>
+          </div>
+        </li>
+      </ol>
+
+      <p class="muted small">
+        Got logos, photos or copy you didn't send? Just reply to our confirmation email and fire them over.
       </p>
+
       <div class="actions">
         <a class="btn btn-ghost" href="/">&larr; Back to home</a>
       </div>
@@ -27,11 +51,47 @@ import Layout from '../layouts/Layout.astro';
 
 <style>
   .thanks-wrap {
-    max-width: 680px;
-    text-align: center;
+    max-width: 720px;
     padding: 32px 0;
+    text-align: center;
   }
   .thanks-wrap .stamp { margin-bottom: 24px; }
-  .thanks-wrap .lead { margin: 0 auto 16px; }
-  .actions { margin-top: 28px; }
+  .thanks-wrap .lead { margin: 0 auto 32px; }
+
+  .next-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto 32px;
+    max-width: 560px;
+    border-top: 2px solid var(--ink);
+    text-align: left;
+  }
+  .next-list li {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 18px;
+    padding: 20px 0;
+    border-bottom: 2px solid var(--ink);
+    align-items: start;
+  }
+  .next-num {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .next-list strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .next-list p {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+
+  .small { font-size: 0.95rem; }
+  .actions { margin-top: 24px; }
 </style>

@@ -1,0 +1,53 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Page not found — Tyre Digital"
+  description="That page isn't here. Head back to the home page or get started."
+>
+  <section class="section">
+    <div class="container notfound">
+      <span class="big-num" aria-hidden="true">404</span>
+      <h1>Tyre's flat.</h1>
+      <p class="lead">
+        Couldn't find that page. Maybe the URL's punctured, or it rolled off the back of the van.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/">&larr; Back to home</a>
+        <a class="btn btn-ghost" href="/get-started/">Get my free website</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .notfound {
+    max-width: 720px;
+    text-align: center;
+    padding: 32px 0;
+  }
+  .big-num {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 14vw, 9rem);
+    line-height: 1;
+    background: var(--accent);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    padding: 6px 28px 14px;
+    transform: rotate(-2deg);
+    margin-bottom: 28px;
+    box-shadow: var(--shadow-hard);
+    border-radius: var(--radius);
+  }
+  .notfound .lead {
+    margin: 0 auto 28px;
+  }
+  .actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+</style>
